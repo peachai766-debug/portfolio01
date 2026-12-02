@@ -6,7 +6,8 @@ import PortfolioCase, { caseStudies } from './PortfolioCase';
 import './styles.css';
 
 const baseUrl = import.meta.env.BASE_URL;
-const asset = path => `${baseUrl}assets/${path}`;
+const assetBase = 'https://cdn.jsdelivr.net/gh/peachai766-debug/portfolio01@main/public/assets/';
+const asset = path => `${assetBase}${path}`;
 const page = path => `${baseUrl}${path.replace(/^\//, '')}`;
 
 const projects = [

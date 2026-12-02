@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import './portfolio-case.css';
 
 const baseUrl = import.meta.env.BASE_URL;
-const asset = path => `${baseUrl}assets/${path}`;
+const assetBase = 'https://cdn.jsdelivr.net/gh/peachai766-debug/portfolio01@main/public/assets/';
+const asset = path => `${assetBase}${path}`;
 
 const imageRange = (folder, start, end) => Array.from(
   { length: end - start + 1 },

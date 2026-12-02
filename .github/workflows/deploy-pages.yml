@@ -29,6 +29,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: cp dist/index.html dist/404.html
+      - name: Create static entry points for project pages
+        run: |
+          for route in aigc-food suisui-duck qyer-redesign; do
+            mkdir -p "dist/project/$route"
+            cp dist/index.html "dist/project/$route/index.html"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
