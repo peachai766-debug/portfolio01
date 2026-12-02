@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import './portfolio-case.css';
 
+const baseUrl = import.meta.env.BASE_URL;
+const asset = path => `${baseUrl}assets/${path}`;
+
 const imageRange = (folder, start, end) => Array.from(
   { length: end - start + 1 },
-  (_, index) => `/assets/${folder}/page-${String(start + index).padStart(2, '0')}.jpg`,
+  (_, index) => asset(`${folder}/page-${String(start + index).padStart(2, '0')}.jpg`),
 );
 
 export const caseStudies = {
@@ -13,7 +16,7 @@ export const caseStudies = {
     title: '碎碎鸭',
     titleEn: 'SUISUIYA',
     kicker: 'IP CHARACTER DESIGN · 2026',
-    hero: '/assets/project-ip-cover.png',
+    hero: asset('project-ip-cover.png'),
     accent: '#efc77f',
     overviewTitle: '让一件古老瓷器，\n成为年轻人的文化伙伴。',
     overview: [
@@ -21,7 +24,7 @@ export const caseStudies = {
       '角色以拟人化、年轻化的方式唤醒古老瓷器，让文物走出博物馆，成为可以相伴、互动并持续衍生的暖心文化符号。',
     ],
     meta: [['ROLE', 'IP 设计 / 视觉设计'], ['OUTPUT', '角色系统 · 海报 · 文创'], ['YEAR', '2026']],
-    introImage: '/assets/ip-detail/page-02.jpg',
+    introImage: asset('ip-detail/page-02.jpg'),
     endTitle: '古物新生，\n寻觅永恒。',
     chapters: [
       {
@@ -57,7 +60,7 @@ export const caseStudies = {
     title: '穷游 App 改版',
     titleEn: 'QYER REDESIGN',
     kicker: 'APP UI/UX REDESIGN · 2026',
-    hero: '/assets/project-app.jpg',
+    hero: asset('project-app.jpg'),
     accent: '#82ddc2',
     overviewTitle: '为年轻旅行者，\n重建发现与分享的旅程。',
     overview: [
@@ -65,7 +68,7 @@ export const caseStudies = {
       '本次改版面向年轻自由行用户，强化图文种草、话题互动、同好社交与优质 UGC 内容曝光，并重新梳理首页、目的地、社区、个人中心和搜索体验。',
     ],
     meta: [['ROLE', 'UI/UX / 视觉设计'], ['OUTPUT', '用户研究 · IP · App 改版'], ['YEAR', '2026']],
-    introImage: '/assets/app-detail/page-01.jpg',
+    introImage: asset('app-detail/page-01.jpg'),
     endTitle: '出发之前，\n先发现有趣世界。',
     chapters: [
       {
@@ -113,7 +116,7 @@ export default function PortfolioCase({ data }) {
   return (
     <div className={`case-page case-${data.key}`} style={{ '--case-accent': data.accent }}>
       <header className="case-nav">
-        <a href="/#works">返回作品</a><span>ZY / PROJECT {data.index}</span><a href="#case-overview">项目概述</a>
+        <a href={`${baseUrl}#works`}>返回作品</a><span>ZY / PROJECT {data.index}</span><a href="#case-overview">项目概述</a>
       </header>
       <main>
         <section className="case-hero">
@@ -147,7 +150,7 @@ export default function PortfolioCase({ data }) {
 
         <section className="case-end">
           <p>PROJECT {data.index} / COMPLETE</p><h2>{data.endTitle.split('\n').map(line => <span key={line}>{line}</span>)}</h2>
-          <a href="/#works"><strong>返回作品展示</strong><small>BACK TO SELECTED WORKS</small></a>
+          <a href={`${baseUrl}#works`}><strong>返回作品展示</strong><small>BACK TO SELECTED WORKS</small></a>
           <footer><span>刘宗佑 · ZONGYOU LIU</span><span>VISUAL / UI / AIGC</span><span>© 2026</span></footer>
         </section>
       </main>

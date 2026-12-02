@@ -5,39 +5,43 @@ import ProjectDetail from './ProjectDetail';
 import PortfolioCase, { caseStudies } from './PortfolioCase';
 import './styles.css';
 
+const baseUrl = import.meta.env.BASE_URL;
+const asset = path => `${baseUrl}assets/${path}`;
+const page = path => `${baseUrl}${path.replace(/^\//, '')}`;
+
 const projects = [
   {
     index: '01',
     title: '双十狂欢美食直达',
     type: 'AIGC · 运营视觉',
     year: '2026',
-    image: '/assets/project-aigc-cover.png',
+    image: asset('project-aigc-cover.png'),
     subtitle: 'AIGC 辅助运营视觉 · 2026',
     accent: '#FFC515',
     description: '以治愈系卡通 IP 门店场景，回应即时配送的速度与温度。',
-    url: '/project/aigc-food',
+    url: page('project/aigc-food'),
   },
   {
     index: '02',
     title: '碎碎鸭',
     type: 'IP 形象 · 文化创新',
     year: '2026',
-    image: '/assets/project-ip-cover.png',
+    image: asset('project-ip-cover.png'),
     subtitle: 'IP 形象与文化创新 · 2026',
     accent: '#F1C77F',
     description: '从明成化素三彩鸭形香薰出发，让传统文物成为年轻、可互动的文化符号。',
-    url: '/project/suisui-duck',
+    url: page('project/suisui-duck'),
   },
   {
     index: '03',
     title: '穷游 App 改版',
     type: 'UI/UX · 产品视觉',
     year: '2026',
-    image: '/assets/project-app.jpg',
+    image: asset('project-app.jpg'),
     subtitle: 'App UI/UX 改版 · 2026',
     accent: '#82DDC2',
     description: '围绕年轻旅行者重构首页、目的地、社区与个人中心的视觉体验。',
-    url: '/project/qyer-redesign',
+    url: page('project/qyer-redesign'),
   },
 ];
 
@@ -47,32 +51,32 @@ const strengths = [
     title: '视觉整合',
     label: 'VISUAL SYSTEM',
     text: '从概念、构图到版式细节，保持完整且统一的视觉表达。',
-    image: '/assets/capability-visual.png',
+    image: asset('capability-visual.png'),
   },
   {
     no: '02',
     title: 'AIGC 协作',
     label: 'AI WORKFLOW',
     text: '把 AI 作为创意伙伴，完成参考分析、素材生成与视觉迭代。',
-    image: '/assets/capability-aigc.png',
+    image: asset('capability-aigc.png'),
   },
   {
     no: '03',
     title: '体验意识',
     label: 'USER EXPERIENCE',
     text: '关注信息层级、阅读路径与真实使用场景，而不止于画面本身。',
-    image: '/assets/capability-experience.png',
+    image: asset('capability-experience.png'),
   },
 ];
 
 const heroImages = [
-  '/assets/float-01.webp',
-  '/assets/float-02.jpg',
-  '/assets/float-03.jpg',
-  '/assets/float-04.jpg',
-  '/assets/float-05.jpg',
-  '/assets/float-06.jpg',
-  '/assets/float-07.png',
+  asset('float-01.webp'),
+  asset('float-02.jpg'),
+  asset('float-03.jpg'),
+  asset('float-04.jpg'),
+  asset('float-05.jpg'),
+  asset('float-06.jpg'),
+  asset('float-07.png'),
 ];
 
 function Arrow({ diagonal = false }) {
@@ -306,8 +310,11 @@ function App() {
   );
 }
 
-const isAigcProject = window.location.pathname.replace(/\/$/, '') === '/project/aigc-food';
-const caseStudy = caseStudies[window.location.pathname.replace(/\/$/, '')];
+const normalizedPath = `/${window.location.pathname
+  .slice(baseUrl.length)
+  .replace(/^\/+|\/+$/g, '')}`;
+const isAigcProject = normalizedPath === '/project/aigc-food';
+const caseStudy = caseStudies[normalizedPath];
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>{isAigcProject ? <ProjectDetail /> : caseStudy ? <PortfolioCase data={caseStudy} /> : <App />}</React.StrictMode>,
